@@ -10,7 +10,7 @@ Nothing on the site is edited by hand except the list of events.
 - `scripts/build.mjs` reads each event's public Partiful page (title, date, poster), reads the shared Google Photos album, downloads the images and writes the site to `dist/`.
 - Finished runs never change, so the first build after a run ends saves its details and poster in `past/` and commits them. Later builds read them from there instead of Partiful. To refresh a past run (for example after renaming it), delete its two files in `past/`.
 - The page decides which runs are upcoming and which are past when someone opens it, so a run moves into the poster wall once it ends, with no rebuild needed.
-- `sundayrun.club/next` sends people to the first run that hasn't ended yet. `/photos` and `/chat` go to the album and the WhatsApp group.
+- `sundayrun.club/next` sends people to the first run that hasn't ended yet. `/photos` goes to the album.
 - GitHub Actions rebuilds and deploys on every push and once a day (about 8pm San Francisco time). If Partiful or Google Photos fails, the build fails and the last good site stays live.
 
 ## Adding events

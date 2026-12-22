@@ -2,7 +2,7 @@
 //
 // Reads every event in events.json from its public Partiful page, reads the
 // shared Google Photos album, downloads posters and photos, and writes
-// index.html plus the /next, /photos and /chat short links.
+// index.html plus the /next and /photos short links.
 //
 // Any failure exits non-zero, so a broken build never replaces the live site.
 // Usage: node scripts/build.mjs
@@ -18,7 +18,6 @@ const SITE = 'https://sundayrun.club';
 const ALBUM_URL = 'https://photos.app.goo.gl/6V19nvmFXAsfoa4H8';
 // Photo strip is hidden for now (Dewi, 9 Nov 2026). Set to true to bring it back.
 const SHOW_PHOTO_STRIP = false;
-const CHAT_URL = 'https://chat.whatsapp.com/GkPHJlDMQ7TGcaS0tklQyT';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 
 async function get(url, { binary = false, ua = UA } = {}) {
@@ -213,7 +212,6 @@ async function main() {
   for (const [dir, page] of [
     ['next', nextPage(withPosters, upcoming[0])],
     ['photos', redirectPage(ALBUM_URL, { title: 'Sunday Run Club photos' })],
-    ['chat', redirectPage(CHAT_URL, { title: 'Sunday Run Club WhatsApp group' })],
   ]) {
     await mkdir(join(DIST, dir), { recursive: true });
     await writeFile(join(DIST, dir, 'index.html'), page);
